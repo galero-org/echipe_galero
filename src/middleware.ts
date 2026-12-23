@@ -4,6 +4,7 @@ import type { APIContext } from "astro";
 
 const publicPaths = [
   "/",
+  "/health",
   "/signin",
   "/register",
   "/about",
