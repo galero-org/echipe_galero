@@ -7,8 +7,8 @@ import {
 const realtimeTransport = (await import("ws"))
   .default as unknown as WebSocketLikeConstructor;
 
-const supabaseUrl = import.meta.env.SUPABASE_URL;
-const supabaseServiceRoleKey = import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 if (!supabaseUrl || !supabaseServiceRoleKey) {
   throw new Error(

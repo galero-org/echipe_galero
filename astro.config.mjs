@@ -6,14 +6,31 @@ import react from "@astrojs/react";
 import { VitePWA } from "vite-plugin-pwa";
 
 import netlify from "@astrojs/netlify";
+import node from "@astrojs/node";
+
+const isNodeDeployment = process.env.ASTRO_ADAPTER === "node";
+const publicSupabaseUrl =
+  process.env.PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+const publicSupabaseAnonKey =
+  process.env.PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
 
 export default defineConfig({
   output: "server",
 
   integrations: [react(), tailwind()],
-  adapter: netlify(),
+  adapter: isNodeDeployment ? node({ mode: "standalone" }) : netlify(),
 
   vite: {
+    define: {
+      ...(publicSupabaseUrl && {
+        "import.meta.env.PUBLIC_SUPABASE_URL": JSON.stringify(publicSupabaseUrl),
+      }),
+      ...(publicSupabaseAnonKey && {
+        "import.meta.env.PUBLIC_SUPABASE_ANON_KEY": JSON.stringify(
+          publicSupabaseAnonKey,
+        ),
+      }),
+    },
     plugins: [
       VitePWA({
         registerType: "autoUpdate",
