@@ -21,7 +21,7 @@ The root application is the deployable project. `packages/shared/` is a separate
 - `netlify.toml`: Node 20, `npm run build`, `dist` publish directory, and local dev settings.
 - `src/env.d.ts`: typed `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `App.Locals` declarations.
 - `supabase_*.sql`: manual database migration/helper SQL; inspect before changing persistence behavior.
-- `AUTH_MIGRATION_PLAN.md`: authentication migration context.
+- `RASPBERRY_PI_MIGRATION_PLAN.md`: deployment migration plan for hosting the Astro app on a Raspberry Pi while keeping Supabase in the cloud.
 
 Use existing services, hooks, types, UI components, and auth helpers before introducing new abstractions. Keep user-facing text in Romanian and preserve established route names and CSS variables.
 
